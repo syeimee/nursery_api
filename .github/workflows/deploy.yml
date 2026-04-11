@@ -49,10 +49,11 @@ jobs:
             docker run -d \
               --name nursery_api \
               --restart always \
-              --network host \
+              -p 3000:80 \
               -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY \
-              -e DB_HOST=127.0.0.1 \
+              -e DB_HOST=host.docker.internal \
               -e DB_PASSWORD=$DB_PASSWORD \
+              --add-host=host.docker.internal:host-gateway \
               nursery_api
         env:
           RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
