@@ -1,0 +1,46 @@
+
+# .github/workflows/deploy.yml
+name: Deploy to Oracle Cloud
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t nursery_api .
+
+      - name: Save image
+        run: docker save nursery_api | gzip > nursery_api.tar.gz
+
+      - name: Copy to VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ubuntu
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          source: nursery_api.tar.gz
+          target: /home/ubuntu
+
+      - name: Deploy on VM
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ubuntu
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          script: |
+            docker load < nursery_api.tar.gz
+            docker stop nursery_api || true
+            docker rm nursery_api || true
+            docker run -d \
+              --name nursery_api \
+              --restart always \
+              -p 3000:3000 \
+              -e DB_HOST=<VMのプライベートIP> \
+              -e DB_PASSWORD=${{ secrets.DB_PASSWORD }} \
+              nursery_api
