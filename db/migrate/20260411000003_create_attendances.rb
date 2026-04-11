@@ -9,6 +9,6 @@ class CreateAttendances < ActiveRecord::Migration[8.0]
       t.timestamps
     end
 
-    add_index :attendances, [:child_id, :date]
+    add_index :attendances, [ :child_id, :date ]
   end
 end
