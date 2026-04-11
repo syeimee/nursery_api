@@ -40,7 +40,8 @@ jobs:
             docker run -d \
               --name nursery_api \
               --restart always \
-              -p 3000:3000 \
+              -p 3000:80 \
+              -e RAILS_MASTER_KEY=${{ secrets.RAILS_MASTER_KEY }} \
               -e DB_HOST=${{ secrets.ORACLE_HOST }} \
               -e DB_PASSWORD=${{ secrets.DB_PASSWORD }} \
               nursery_api
