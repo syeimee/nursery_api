@@ -58,8 +58,8 @@ production:
   primary: &primary_production
     <<: *default
     database: nursery_api_production
-    username: nursery_api
-    password: <%= ENV["NURSERY_API_DATABASE_PASSWORD"] %>
+    username: rails_user
+    password: <%= ENV["DB_PASSWORD"] %>
   cache:
     <<: *primary_production
     database: nursery_api_production_cache
