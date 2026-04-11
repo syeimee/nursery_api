@@ -28,7 +28,7 @@ jobs:
           target: /home/ubuntu
 
       - name: Deploy on VM
-        uses: appleboy/ssh-action@v1.0.3
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.ORACLE_HOST }}
           username: ubuntu
