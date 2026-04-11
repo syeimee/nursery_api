@@ -38,6 +38,12 @@ jobs:
             docker load < nursery_api.tar.gz
             docker stop nursery_api || true
             docker rm nursery_api || true
+            docker run --rm \
+              -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY \
+              -e DB_HOST=$DB_HOST \
+              -e DB_PASSWORD=$DB_PASSWORD \
+              nursery_api \
+              bin/rails db:migrate
             docker run -d \
               --name nursery_api \
               --restart always \
