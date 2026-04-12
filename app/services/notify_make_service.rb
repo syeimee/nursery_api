@@ -1,3 +1,4 @@
+require "net/http"
 class NotifyMakeService
   def notify_make(attendances)
     date = attendances.first.date
