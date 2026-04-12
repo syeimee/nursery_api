@@ -1,7 +1,7 @@
 class NotifyMakeService
   def notify_make(attendances)
     date = attendances.first.date
-    uri = URI.parse(ENV['MAKE_WEBHOOK_URL'])
+    uri = URI.parse(ENV["MAKE_WEBHOOK_URL"])
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = true
     request = Net::HTTP::Post.new(uri.request_uri)
@@ -9,7 +9,7 @@ class NotifyMakeService
     request.body = {
       event: "attendance_updated",
       date: date,
-      records: 
+      records:
         attendances.map do |attendance|
         {
           child_id: attendance.child_id,
