@@ -5,7 +5,7 @@ class CreateFormEntries < ActiveRecord::Migration[8.0]
       t.string :email, null: false, limit: 255
       t.text :message
 
-      t.timestamps
+      t.timestamps null: true
     end
   end
 end
