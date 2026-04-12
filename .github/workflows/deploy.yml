@@ -33,7 +33,7 @@ jobs:
           host: ${{ secrets.ORACLE_HOST }}
           username: ubuntu
           key: ${{ secrets.ORACLE_SSH_KEY }}
-          envs: RAILS_MASTER_KEY,DB_HOST,DB_PASSWORD,API_TOKEN
+          envs: RAILS_MASTER_KEY,DB_HOST,DB_PASSWORD,API_TOKEN,MAKE_WEBHOOK_URL
           script: |
             docker stop nursery_api || true
             docker rm nursery_api || true
@@ -45,6 +45,7 @@ jobs:
               -e DB_HOST=127.0.0.1 \
               -e DB_PASSWORD=$DB_PASSWORD \
               -e API_TOKEN=$API_TOKEN \
+              -e MAKE_WEBHOOK_URL=$MAKE_WEBHOOK_URL \
               nursery_api \
               bin/rails db:migrate
             docker run -d \
@@ -55,6 +56,7 @@ jobs:
               -e DB_HOST=host.docker.internal \
               -e DB_PASSWORD=$DB_PASSWORD \
               -e API_TOKEN=$API_TOKEN \
+              -e MAKE_WEBHOOK_URL=$MAKE_WEBHOOK_URL \
               --add-host=host.docker.internal:host-gateway \
               nursery_api
         env:
@@ -62,3 +64,4 @@ jobs:
           DB_HOST: ${{ secrets.ORACLE_HOST }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           API_TOKEN: ${{ secrets.API_TOKEN }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
