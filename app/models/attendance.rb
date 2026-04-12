@@ -5,7 +5,7 @@ class Attendance < ApplicationRecord
   EARLY = 3
   belongs_to :child
 
-  enum status: { 出席: PRESENT, 欠席: ABSENT, 遅刻: LATE, 早退: EARLY }
+  enum :status, { 出席: PRESENT, 欠席: ABSENT, 遅刻: LATE, 早退: EARLY }
 
   def self.calculate_summary(type, date)
     case type
